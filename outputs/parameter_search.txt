@@ -1,0 +1,31 @@
+Hyperparameter Search Results
+
+Learning Rate Search (class weight = balanced, epochs = 5)
+lr 1e-05: F1 0.5013, best at epoch 3, threshold 0.78
+lr 2e-05: F1 0.4576, best at epoch 2, threshold 0.34
+lr 3e-05: F1 0.4261, best at epoch 5, threshold 0.63
+Winner: 1e-05
+
+Class Weight Search (lr = 1e-05, epochs = 5)
+weight [1, 2.0]: F1 0.5381, best at epoch 5, threshold 0.55
+weight [1, 5.0]: F1 0.5211, best at epoch 3, threshold 0.65
+weight [1, 3.0]: F1 0.5190, best at epoch 5, threshold 0.73
+weight [1, 8.0]: F1 0.5154, best at epoch 3, threshold 0.71
+weight [1, 9.551181102362206]: F1 0.1734, best at epoch 1, threshold 0.30
+Winner: [1, 2.0]
+
+Max Length Search (lr = 1e-05, weight = [1, 2.0], epochs = 5)
+max_length 128: F1 0.5606, best at epoch 5, threshold 0.66
+max_length 256: F1 0.5393, best at epoch 5, threshold 0.67
+Winner: 128
+
+Epoch Search (lr = 1e-05, weight = [1, 2.0], max_length = 128, up to 10 epochs)
+Best F1 0.5654 at epoch 7, threshold 0.61
+
+Final configuration used for model training:
+Learning rate: 1e-05
+Class weight: [1.0, 2.0]
+Max length: 128
+Epochs: 7
+Threshold: 0.61
+Validation F1: 0.5654

@@ -1,0 +1,13 @@
+datasets
+evaluate
+transformers[sentencepiece]
+scikit-learn
+
+matplotlib
+torch
+numpy>=1.26
+seaborn
+
+notebook
+ipykernel
+jupyter
