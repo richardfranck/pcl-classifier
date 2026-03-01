@@ -1,16 +1,6 @@
-# Python
 __pycache__/
 *.pyc
-
-# Virtual environments
 venv/
-
-
-# Jupyter
 .ipynb_checkpoints/
-
-# Models (ignore everything inside)
 models/
-
-# OS files
 .DS_Store

@@ -52,13 +52,9 @@ class PCLDataLoader:
         train_ids = pd.read_csv(train_path)
         dev_ids = pd.read_csv(dev_path)
 
-        # Create boolean masks
-        train_mask = self.df["par_id"].isin(train_ids["par_id"])
-        dev_mask = self.df["par_id"].isin(dev_ids["par_id"])
-
-        # Apply masks
-        self.train_df = self.df[train_mask].reset_index(drop=True)
-        self.dev_df = self.df[dev_mask].reset_index(drop=True)
+        # Merge to preserve CSV order
+        self.train_df = train_ids[["par_id"]].merge(self.df, on="par_id").reset_index(drop=True)
+        self.dev_df = dev_ids[["par_id"]].merge(self.df, on="par_id").reset_index(drop=True)
 
 
         return self.train_df, self.dev_df
@@ -72,4 +68,4 @@ if __name__ == "__main__":
 
     train_df, dev_df = loader.load_splits()
     print(f"Train: {train_df.shape}")
-    print(f"Dev:   {dev_df.shape}")
+    print(f"Dev: {dev_df.shape}")
