@@ -3,6 +3,5 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 models/
-outputs/
 .DS_Store
 src/output_verification.ipynb
